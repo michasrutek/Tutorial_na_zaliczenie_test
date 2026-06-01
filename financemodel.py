@@ -5,10 +5,12 @@ from datetime import datetime
 from dataclasses import dataclass
 from enum import IntEnum
 from collections import defaultdict
+import openpyxl
 
 from PySide6.QtCore import (QAbstractListModel, QEnum, Qt, QModelIndex, Slot,
                             QByteArray)
 from PySide6.QtQml import QmlElement
+from openpyxl.descriptors import slots
 
 QML_IMPORT_NAME = "Finance"
 QML_IMPORT_MAJOR_VERSION = 1
@@ -92,3 +94,12 @@ class FinanceModel(QAbstractListModel):
         self.beginInsertRows(QModelIndex(), 0, 0)  # Insert at the front
         self.m_finances.insert(0, finance)  # Insert at the front of the list
         self.endInsertRows()
+
+    @Slot()
+    def exportToExcel(self):
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.append(["Nazwa", "Kategoria", "Kwota", "Data"])
+        for item in self.m_finances:
+            ws.append([item.item_name, item.category, item.cost, item.date])
+        wb.save("wydatki.xlsx")

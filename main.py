@@ -1,4 +1,5 @@
 import sys
+import openpyxl
 from pathlib import Path
 from PySide6.QtWidgets import QApplication
 from PySide6.QtQml import QQmlApplicationEngine

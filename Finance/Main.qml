@@ -125,4 +125,25 @@ ApplicationWindow {
             addDialog.createEntry()
         }
     }
+ToolButton {
+        id: savebutton
+        text: qsTr("Save")
+        highlighted: true
+        Material.elevation: 6
+        width: Qt.platform.os === "android" ?
+            Math.min(parent.width * 0.2, Screen.width * 0.15) :
+            Math.min(parent.width * 0.060, Screen.width * 0.05)
+        height: width  // Keep the button circular
+        anchors.margins: 10
+        anchors.right: roundButton.left
+        anchors.bottom: parent.bottom
+        background: Rectangle {
+            color: "#00ff00"
+            radius: roundButton.width / 2
+        }
+        font.pixelSize: width * 0.4
+        onClicked: {
+            finance_model.exportToExcel()
+        }
+    }
 }
